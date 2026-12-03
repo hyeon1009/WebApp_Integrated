@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>웹 프로젝트 통합 포트폴리오</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1b2430;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* 상단 네비게이션 바 */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      z-index: 10;
+    }
+
+    .title-area h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-area p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 프로젝트 선택 탭 버튼 */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* 새 탭 열기 링크 */
+    .external-link {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background-color: #eff6ff;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .external-link:hover {
+      background-color: #dbeafe;
+    }
+
+    /* 프로젝트 설명 배너 */
+    .info-bar {
+      background-color: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-bar strong {
+      color: var(--text);
+    }
+
+    /* 메인 뷰어 (iframe) */
+    main {
+      flex: 1;
+      position: relative;
+      background-color: #ffffff;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 10px 14px;
+      }
+      .tab-btn {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
+      .info-bar {
+        padding: 6px 14px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="title-area">
+      <h1>웹 앱 실습 포트폴리오</h1>
+      <p>상단 탭을 클릭하여 각 프로젝트를 전환할 수 있습니다.</p>
+    </div>
+
+    <nav class="nav-tabs" aria-label="프로젝트 선택">
+      <button type="button" class="tab-btn active"
+              data-src="Gyeong.html"
+              data-desc="jQuery Mobile 기반 문화유산 탐방, 미디어 재생 및 사진 갤러리 앱">
+        🏯 경복궁 탐방 앱
+      </button>
+      <button type="button" class="tab-btn"
+              data-src="weather-app-integrated.html"
+              data-desc="모의 데이터 및 Open-Meteo API 연동 지역별 날씨·예보 대시보드">
+        🌤️ 지역별 날씨 앱
+      </button>
+      <button type="button" class="tab-btn"
+              data-src="Seoul_GoogleMaps_GPS_Navigation.html"
+              data-desc="Google Maps API 및 GPS 위치 추적을 활용한 서울 길찾기 웹 앱">
+        🗺️ 서울 길찾기
+      </button>
+      <a id="openNewTab" class="external-link" href="Gyeong.html" target="_blank" rel="noopener noreferrer">
+        새 탭으로 열기 ↗
+      </a>
+    </nav>
+  </header>
+
+  <div class="info-bar">
+    <span id="projectDesc"><strong>현재 보기:</strong> jQuery Mobile 기반 문화유산 탐방, 미디어 재생 및 사진 갤러리 앱</span>
+    <span id="fileName">파일명: Gyeong.html</span>
+  </div>
+
+  <main>
+    <iframe id="viewer" src="Gyeong.html" title="프로젝트 미리보기 화면" allow="geolocation"></iframe>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const viewer = document.getElementById('viewer');
+    const newTabLink = document.getElementById('openNewTab');
+    const projectDesc = document.getElementById('projectDesc');
+    const fileName = document.getElementById('fileName');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // 활성 버튼 스타일 변경
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // 선택한 파일 경로 및 설명 업데이트
+        const targetSrc = btn.dataset.src;
+        const targetDesc = btn.dataset.desc;
+
+        viewer.src = targetSrc;
+        newTabLink.href = targetSrc;
+        projectDesc.innerHTML = `<strong>현재 보기:</strong> ${targetDesc}`;
+        fileName.textContent = `파일명: ${targetSrc}`;
+      });
+    });
+  </script>
+
+</body>
+</html>
